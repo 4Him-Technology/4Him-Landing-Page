@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 const LOGO_ICON_URL = "/images/logo-icon.png";
-const WHATSAPP_URL  = "https://wa.me/5511974514678";
+const WHATSAPP_URL  = "https://wa.me/5511974514678?text=" + encodeURIComponent("Olá! Quero um diagnóstico da minha operação.");
 
 const GOLD        = "#c49a3c";
 const GOLD_LIGHT  = "#e8c060";
@@ -332,6 +332,7 @@ export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [flowIdx, setFlowIdx] = useState(0);
+  const [diag, setDiag] = useState({ nome: "", empresa: "", gargalo: "" });
   const tabRefs = useRef([]);
 
   const toolsRef = useRef(null);
@@ -986,6 +987,32 @@ export default function LandingPage() {
                   Quero otimizar minha operação
                   <ArrowRight className="w-4 h-4" aria-hidden />
                 </a>
+
+                <form className="mx-auto text-left" style={{ maxWidth: 560, marginTop: 44 }}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const msg = `Olá! Sou ${diag.nome || "..."}${diag.empresa ? `, da ${diag.empresa}` : ""}. Quero um diagnóstico da minha operação.${diag.gargalo ? ` Maior gargalo hoje: ${diag.gargalo}` : ""}`;
+                    window.open(`https://wa.me/5511974514678?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+                  }}>
+                  <p className="text-center" style={{ fontSize: 13, color: "rgba(245,240,232,.55)", margin: "0 0 16px" }}>
+                    Prefere já chegar com o contexto? Preenche aqui que a mensagem vai pronta pro WhatsApp:
+                  </p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <input required value={diag.nome} onChange={(e) => setDiag({ ...diag, nome: e.target.value })}
+                      placeholder="Seu nome" aria-label="Seu nome"
+                      style={{ padding: "14px 18px", borderRadius: 14, border: "1px solid rgba(196,154,60,.3)", background: "rgba(5,5,5,.55)", color: CREAM, fontSize: 14, outline: "none" }} />
+                    <input value={diag.empresa} onChange={(e) => setDiag({ ...diag, empresa: e.target.value })}
+                      placeholder="Sua empresa" aria-label="Sua empresa"
+                      style={{ padding: "14px 18px", borderRadius: 14, border: "1px solid rgba(196,154,60,.3)", background: "rgba(5,5,5,.55)", color: CREAM, fontSize: 14, outline: "none" }} />
+                  </div>
+                  <textarea value={diag.gargalo} onChange={(e) => setDiag({ ...diag, gargalo: e.target.value })}
+                    placeholder="Qual é o maior gargalo da sua operação hoje?" aria-label="Maior gargalo da operação" rows={3}
+                    style={{ width: "100%", marginTop: 12, padding: "14px 18px", borderRadius: 14, border: "1px solid rgba(196,154,60,.3)", background: "rgba(5,5,5,.55)", color: CREAM, fontSize: 14, outline: "none", resize: "vertical", boxSizing: "border-box" }} />
+                  <button type="submit" className="lp-btn-ghost font-semibold rounded-full w-full"
+                    style={{ marginTop: 14, padding: "15px 32px", fontSize: 14, cursor: "pointer", background: "transparent" }}>
+                    Enviar diagnóstico pelo WhatsApp
+                  </button>
+                </form>
               </div>
             </div>
           </Reveal>
@@ -1015,7 +1042,7 @@ export default function LandingPage() {
               ["Como trabalhamos", PROCESS.map((p) => p.t)],
               ["Contato", [
                 { icon: MessageCircle, label: "+55 11 97451-4678",                  href: WHATSAPP_URL },
-                { icon: Mail,          label: "contato@4him.com.br",                href: "mailto:contato@4him.com.br" },
+                { icon: Mail,          label: "4himtec@gmail.com",                   href: "mailto:4himtec@gmail.com" },
                 { icon: MapPin,        label: "Atendimento em todo o Brasil",       href: null },
                 { icon: Headphones,    label: "Treinamento presencial sob demanda", href: null },
               ]],

@@ -107,7 +107,7 @@ describe("LandingPage - reposicionamento como consultoria de sistemas", () => {
     renderPage();
     const cta = within(document.getElementById("contato"))
       .getByRole("link", { name: /Quero otimizar minha operação/ });
-    expect(cta).toHaveAttribute("href", WHATSAPP);
+    expect(cta.getAttribute("href")).toContain(WHATSAPP + "?text=");
     expect(cta).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });
 
